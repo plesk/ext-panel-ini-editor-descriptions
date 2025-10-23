@@ -1,0 +1,100 @@
+{
+  "ext-sslit": {
+    "filteredProducts": "Die Liste der zum Bestellen verfügbaren SSL/TLS-Zertifikate. Führen Sie den Befehl `plesk ext sslit --product -list` aus, um alle verfügbaren Zertifikate und deren Status zu erhalten.",
+    "orderAutoProcessingInterval": "Legt fest, wie oft die Erweiterung SSL It! versucht, den Status bereits platzierter Zertifikatsbestellungen automatisch zu aktualisieren.",
+    "check-availability-max-attempts": "Die maximale Anzahl von Versuchen, um zu prüfen, ob eine Domain via HTTP erreichbar ist. Die Prüfung ist erforderlich, um Domains und Subdomains zu sichern, die mit der Option \"Domain mit Let's Encrypt sichern\" erstellt wurden.",
+    "check-availability-delay": "Die Wartezeit in Sekunden zwischen den Versuchen, die Erreichbarkeit einer Domain via HTTP zu prüfen. Die Prüfung ist erforderlich, um Domains und Subdomains zu sichern, die mit der Option \"Domain mit Let's Encrypt sichern\" erstellt wurden.",
+    "check-availability-timeout": "Das Timeout in Sekunden für die Überprüfung, ob eine Domain via HTTP erreichbar ist. Wenn innerhalb des durch check-availability-timeout definierten Zeitraums kein Antwortcode empfangen wird, gilt die Domain als nicht erreichbar. Die Prüfung ist erforderlich, um Domains und Subdomains zu sichern, die mit der Option \"Domain mit Let's Encrypt sichern\" erstellt wurden.",
+    "check-domain-cert-authority": "Ist diese Einstellung auf false gesetzt, ersetzt die Erweiterung SSL It! nur selbstsignierte und abgelaufene SSL/TLS-Zertifikate. Ist sie auf true gesetzt, ersetzt die Erweiterung zusätzlich Zertifikate, die von keinem der Root-Zertifikate im Bundle der vertrauenswürdigen CA-Root-Zertifikate als vertrauenswürdig anerkannt werden (siehe Einstellung verify). Hinweis: Die Einstellung `check-domain-cert-authority` wirkt nur, wenn die Option \"Websites mit kostenlosem SSL-Zertifikat gesichert lassen\" aktiviert ist.",
+    "renew-before-expiration": "Die Anzahl Tage vor Ablauf, zu der das Zertifikat zur automatischen Erneuerung geplant wird.",
+    "send-notifications-interval": "Legt fest, wie oft die Erweiterung SSL It! Benachrichtigungen über ereignisbezogene Vorgänge sendet (z. B. dass eine Domain mit einem Zertifikat gesichert oder ein Zertifikat erneuert wurde). Standardmäßig sendet die Erweiterung einmal täglich eine E-Mail mit Ereignissen seit der letzten Nachricht. Um zu jedem Ereignis sofort eine separate E-Mail zu erhalten, setzen Sie diese Einstellung auf 0.",
+    "dns-challenge-confirmation-interval": "Legt fest, wie oft die Erweiterung SSL It! versucht, eine gestartete DNS-Challenge automatisch abzuschließen (z. B. um die Ausstellung eines Let's Encrypt-Wildcard-Zertifikats zu beenden).",
+    "timeout": "Die Zeitbegrenzung (in Sekunden) für das Senden von Anfragen zur Ausstellung eines SSL/TLS-Zertifikats an den CA-Server. Vermeidet lange Wartezeiten bei Verbindungsproblemen oder Problemen auf Seiten des CA-Servers. Zulässige Werte: null (Standard-HTTP-Timeout), positive ganze Zahlen (empfohlen: 30 Sekunden) und 0 (kein Timeout, nicht empfohlen)."
+  },
+  "ext-letsencrypt": {
+    "renew-before-expiration": "Die Anzahl Tage vor der Zertifikatserneuerung.",
+    "log-requests": "Protokolliert Anfragen an den ACME-Server im Plesk-Log.",
+    "send-notifications-interval": "Legt fest, wie oft die Let's Encrypt-Erweiterung Benachrichtigungen senden kann.",
+    "key-algorithm": "OpenSSL-Schlüsseltyp. Kann RSA oder ECDSA sein.",
+    "ecdsa-curve-name": "Name der Kurve, die in der Elliptischen Kurven-Kryptographie (ECC) für Schlüsseloperationen verwendet wird. Mögliche Werte: prime256v1 (NIST P-256) und secp384r1 (NIST P-384).",
+    "rsa-key-size": "Die Größe des RSA-Privatschlüssels in Bit.",
+    "acme-directory-url": "Directory-Resource-URI. ACME v1: https://acme-v01.api.letsencrypt.org/directory ACME v2: https://acme-v02.api.letsencrypt.org/directory",
+    "acme-protocol-version": "Die ACME-Protokollversion. Mögliche Werte: acme-v01, acme-v02.",
+    "check-domain-cert-authority": "Wenn die Option \"Websites mit kostenlosem SSL-Zertifikat gesichert lassen\" aktiviert ist, ersetzt die Let's Encrypt-Erweiterung bei Einstellung auf false nur selbstsignierte und abgelaufene SSL/TLS-Zertifikate. Bei Einstellung auf true ersetzt sie außerdem Zertifikate, die von keinem der Root-Zertifikate im Bundle der vertrauenswürdigen CA-Root-Zertifikate als vertrauenswürdig anerkannt werden (siehe Einstellung verify).",
+    "secure-new-domain": "Legt den Standardzustand der Checkbox \"Domain mit Let's Encrypt sichern\" fest, die beim Erstellen eines neuen Abonnements, einer Domain oder Subdomain angezeigt wird.",
+    "disable-cleanup": "Deaktiviert das Löschen von Token-Dateien, nachdem ein Domain-Validierung abgeschlossen wurde.",
+    "verify": "Der Pfad zum Bundle der vertrauenswürdigen CA-Root-Zertifikate.",
+    "config-dir": "Der Pfad, in dem Zertifikate für Drittanbieter-Integrationen gespeichert werden.",
+    "check-availability-delay": "Die Wartezeit in Sekunden zwischen den Versuchen, die Erreichbarkeit einer Domain via HTTP zu prüfen.",
+    "check-availability-max-attempts": "Die maximale Anzahl von Versuchen, um zu prüfen, ob eine Domain via HTTP erreichbar ist.",
+    "check-availability-timeout": "Das Timeout in Sekunden für die Überprüfung, ob eine Domain via HTTP erreichbar ist. Wenn innerhalb des durch check-availability-timeout definierten Zeitraums kein Antwortcode empfangen wird, gilt die Domain als nicht erreichbar.",
+    "use-common-challenge-dir": "Legt die Nutzung des gemeinsamen Challenge-Verzeichnisses fest: /var/www/vhosts/default/.well-known/acme-challenge. Hinweis: Die Einstellung ist in Plesk 12.5 und neuer für Linux gültig.",
+    "letsencrypt-url": "Die URL der Let's Encrypt-Website.",
+    "terms-url": "Die URL des Let's Encrypt Policy and Legal Repository.",
+    "letsencrypt-docs-rate-limits-url": "Die URL zur Let's Encrypt-Dokumentation zu \"Rate Limits\". Der Link wird in GUI-Fehlermeldungen der Erweiterung angezeigt, wenn die Let's Encrypt-Rate-Limits überschritten wurden.",
+    "user-agent": "Der User-Agent HTTP-Header.",
+    "fallback-registration-email": "Wird als Registrierungs-E-Mailadresse verwendet, wenn SSL/TLS-Zertifikate erneuert werden. Wird nur verwendet, wenn keine E-Mailadresse für die Domainregistrierung in ModulesSettings gespeichert und keine E-Mailadresse des Domaininhabers registriert wurde."
+  },
+  "api": {
+    "enabled": "Erlaubt oder verbietet alle Verbindungen über die Plesk-API.",
+    "allowedIPs": "Erlaubt Verbindungen über die Plesk-API nur von bestimmten IP-Adressen. Akzeptiert eine oder mehrere IP-Adressen, getrennt durch Kommas oder Leerzeichen.",
+    "allowPlainHttpAccess": "Erlaubt oder verbietet, dass die REST-API Anfragen über reines HTTP akzeptiert."
+  },
+  "aps": {
+    "catalogsCustomization": "Erlaubt oder verbietet die Anpassung des Anwendungskatalogs.",
+    "catalogUrl": "Passt die URL des Anwendungskatalogs an."
+  },
+  "databaseManagement": {
+    "features.roles.mysql.readWrite": "Die standardmäßige Privilegienauswahl für Datenbankbenutzer mit der Rolle Lesen und Schreiben. Eine Änderung betrifft nur neue Datenbankbenutzer, nicht bestehende. Plesk-Benutzer können weiterhin Privilegien auswählen, die hier nicht aufgeführt sind, sofern Sie diese nicht zusätzlich in features.privileges.mysql.dataAccess oder features.privileges.mysql.structureAccess weglassen.",
+    "features.roles.mysql.readOnly": "Die standardmäßige Privilegienauswahl für Datenbankbenutzer mit der Rolle Nur Lesen. Eine Änderung betrifft nur neue Datenbankbenutzer, nicht bestehende. Plesk-Benutzer können weiterhin Privilegien auswählen, die hier nicht aufgeführt sind, sofern Sie diese nicht zusätzlich in features.privileges.mysql.dataAccess oder features.privileges.mysql.structureAccess weglassen.",
+    "features.roles.mysql.writeOnly": "Die standardmäßige Privilegienauswahl für Datenbankbenutzer mit der Rolle Schreiben. Eine Änderung betrifft nur neue Datenbankbenutzer, nicht bestehende. Plesk-Benutzer können weiterhin Privilegien auswählen, die hier nicht aufgeführt sind, sofern Sie diese nicht zusätzlich in features.privileges.mysql.dataAccess oder features.privileges.mysql.structureAccess weglassen.",
+    "features.privileges.mysql.dataAccess": "Die Liste der Data-Access-Privilegien, die in Plesk (Websites & Domains > Databases > User Management) angezeigt und ausgewählt werden können. Privilegien, die nicht in dieser Liste stehen, werden nicht angezeigt und können von Plesk-Benutzern nicht ausgewählt werden.",
+    "features.privileges.mysql.structureAccess": "Die Liste der Structure-Access-Privilegien, die in Plesk (Websites & Domains > Databases > User Management) angezeigt und ausgewählt werden können. Privilegien, die nicht in dieser Liste stehen, werden nicht angezeigt und können von Plesk-Benutzern nicht ausgewählt werden.",
+    "features.roles.mssql.readWrite": "Die Liste der Microsoft-SQL-Fixed-Database-Rollen, deren Berechtigungen für die Rolle Lesen und Schreiben zulässig sind. Eine Änderung der Microsoft-SQL-Rollen ändert folglich die zulässigen Berechtigungen, auch wenn die Berechtigungen selbst nicht in Plesk angezeigt werden. Die Änderung betrifft nur neue Datenbankbenutzer, nicht bestehende.",
+    "features.roles.mssql.readOnly": "Die Liste der Microsoft-SQL-Fixed-Database-Rollen, deren Berechtigungen für die Rolle Nur Lesen zulässig sind. Eine Änderung der Microsoft-SQL-Rollen ändert folglich die zulässigen Berechtigungen, auch wenn die Berechtigungen selbst nicht in Plesk angezeigt werden. Die Änderung betrifft nur neue Datenbankbenutzer, nicht bestehende.",
+    "features.roles.mssql.writeOnly": "Die Liste der Microsoft-SQL-Fixed-Database-Rollen, deren Berechtigungen für die Rolle Schreiben zulässig sind. Eine Änderung der Microsoft-SQL-Rollen ändert folglich die zulässigen Berechtigungen, auch wenn die Berechtigungen selbst nicht in Plesk angezeigt werden. Die Änderung betrifft nur neue Datenbankbenutzer, nicht bestehende."
+  },
+  "ext-social-login": {
+    "google.enabled": "Deaktiviert oder aktiviert das Anmelden bei Plesk mit Google. Wenn deaktiviert, wird das Google-Symbol vom Plesk-Anmeldebildschirm entfernt.",
+    "facebook.enabled": "Deaktiviert oder aktiviert das Anmelden bei Plesk mit Facebook. Wenn deaktiviert, wird das Facebook-Symbol vom Plesk-Anmeldebildschirm entfernt.",
+    "github.enabled": "Deaktiviert oder aktiviert das Anmelden bei Plesk mit GitHub. Wenn deaktiviert, wird das GitHub-Symbol vom Plesk-Anmeldebildschirm entfernt."
+  },
+  "ext-wp-toolkit": {
+    "enabled": "Deaktiviert oder aktiviert das WordPress Toolkit."
+  },
+  "login": {
+    "systemAdmin": "Deaktiviert oder aktiviert das Anmelden bei Plesk mit root- bzw. Administrator-Anmeldedaten."
+  },
+  "extensions": {
+    "buyUrl": "Verkaufen Sie Plesk-Erweiterungen über Ihren eigenen Onlineshop, indem Sie dessen URL angeben. Kunden gelangen nach Klick auf den Button \"Jetzt kaufen\" und andere Upsell-Links im Erweiterungskatalog zu Ihrem Shop (anstelle des Plesk Online Store)."
+  },
+  "updates": {
+    "systemUpdatesTool": "(Plesk für Linux) Deaktiviert oder aktiviert Systemupdates.",
+    "safeUpdatesManagement": "(Plesk für Linux) Blendet die Option \"Sichere Updates für Systempakete aktivieren\" in Plesk aus bzw. ein."
+  },
+  "ext-catalog": {  
+    "contextAds": "Zeigt oder verbirgt Werbung für Erweiterungen."
+  },
+  "security": {  
+    "sameOriginOnly": "Schützt Plesk vor Clickjacking. Wenn aktiviert, verhindert es, dass Plesk-Seiten in iframes auf anderen Websites geöffnet werden.",
+    "trustedRedirectHosts": "Schützt Plesk vor offenen Weiterleitungen (Open Redirects). Wenn Sie kein automatisches Anmelden bei Plesk eingerichtet haben, lassen Sie den Standardwert (leere Zeile) unverändert. Wenn Sie automatisches Anmelden eingerichtet haben, geben Sie einen oder mehrere Hostnamen an, zu denen Weiterleitungen über die Parameter success_redirect_url und failure_redirect_url erlaubt sind."
+  },
+  "facebook": {  
+    "showLikeLink": "Zeigt oder verbirgt den Link \"Join Us on Facebook\", der zur Plesk-Facebook-Gruppe weiterleitet."
+  },
+  "twitter": {  
+    "showFollowLink": "Zeigt oder verbirgt den Twitter-Follow-Button."
+  },
+  "ext-rest-api": {  
+    "cors.enabled": "Erlaubt oder verbietet Cross-Origin Resource Sharing (CORS) für die REST-API. Deaktiviertes CORS erhöht die Sicherheit.",
+    "cors.origin": "Erlaubt Cross-Origin-REST-API-Anfragen (CORS) nur von den angegebenen Domains.",
+    "cors.methods": "Erlaubt Cross-Origin-REST-API-Anfragen (CORS) nur mit den angegebenen Methoden."
+  },
+  "rating": {  
+    "enabled": "Zeigt oder verbirgt das Produktbewertungs-Widget. Administratoren können damit Feedback zur Plesk-Nutzererfahrung geben.",
+    "showAfterDays": "Legt fest, nach wie vielen Tagen das Produktbewertungs-Widget angezeigt wird. Administratoren können damit Feedback zur Plesk-Nutzererfahrung geben."
+  },
+  "webserver": {  
+    "nginxCacheEnabled": "(Plesk für Linux) Aktiviert oder deaktiviert das nginx-Caching."
+  }
+}
